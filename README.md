@@ -1,6 +1,24 @@
 # Kanban Board: Codespaces + OpenSpec starter
 
-Setup repository only. **No application code is implemented yet.**
+## Local MVP
+
+Start the backend and frontend in separate terminals:
+
+```bash
+cd backend && mvn spring-boot:run
+cd frontend && npm install && npm run dev
+```
+
+The frontend runs on port 5173 and proxies `/api` to the backend on port 8080.
+
+Run verification:
+
+```bash
+cd backend && mvn test
+cd frontend && npm run build
+```
+
+H2 file data is stored under `backend/data/`, which is non-committed and survives backend restarts.
 
 ## Start
 1. Create a GitHub repository and commit the contents of this starter directory to its root.

@@ -18,3 +18,5 @@ operations:
   apply:
     guidance:
       - Run relevant tests and report any not run.
+githubCopilot:
+  cloudAgent: true

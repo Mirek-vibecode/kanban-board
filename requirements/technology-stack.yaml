@@ -1,0 +1,43 @@
+# Kanban Board technology stack
+# Functional behavior, UX acceptance criteria, and release scope are defined in requirements.txt.
+
+project:
+  name: kanban-board
+  architecture: spa-rest-api
+
+backend:
+  framework: spring-boot
+  language: java
+  api:
+    style: rest
+    payload_format: json
+  persistence:
+    framework: spring-data-jpa
+    database: h2
+    development_seed_data: true
+    
+frontend:
+  framework: react
+  language: typescript
+  application_type: single-page-application
+  styling: tailwind-css
+  ui:
+    component_library: shadcn-ui
+    component_provider: ReUI
+    kanban_component:
+      name: Kanban board with dynamic overlay
+      component_id: "@reui/c-kanban-2"
+      variant: dynamic-overlay
+      reference_url: https://reui.io/components/kanban
+      documentation_url: https://reui.io/docs/components/base/kanban
+  drag_and_drop:
+    libraries:
+      - "@dnd-kit/core"
+      - "@dnd-kit/sortable"
+  api_client:
+    protocol: http
+    style: rest-json
+    base_path: /api
+
+frontend_state:
+  update_strategy: optimistic-ui

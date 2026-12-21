@@ -1,0 +1,70 @@
+KANBAN BOARD - BUSINESS REQUIREMENTS
+Version: 1.6
+
+1. PURPOSE AND RELEASE SCOPE
+BR-01.01: The application shall provide a Kanban board to manage tasks for a small-team project.
+BR-01.02: Phase 1 shall support a single user; collaboration between users is out of scope.
+BR-01.03: The application shall contain exactly one board.
+BR-01.04: Phase 1 shall be a locally run MVP, with no production deployment or public exposure.
+BR-01.05: Authentication, authorization, and user accounts are out of scope for Phase 1. Basic input validation and safe data handling remain required.
+
+2. BOARD STRUCTURE AND LAYOUT
+BR-02.01: The board shall have exactly four columns, in this fixed order: To Do, In Progress, Testing, Done.
+BR-02.02: Users shall not be able to create, rename, reorder, or delete columns.
+BR-02.03: All columns shall appear side by side in a single horizontal row, with task cards stacked vertically under their column headings.
+BR-02.04: On narrow viewports, columns shall remain in one row and the board shall scroll horizontally rather than wrap.
+BR-02.05: The board shall be the primary content area, with no sidebar, top navigation bar, menu bar, or dashboard header navigation.
+BR-02.06: Actions such as creating tasks and refreshing the board shall be accessible from board-level controls.
+
+3. TASK MANAGEMENT
+BR-03.01: Users shall create, view, edit, and delete tasks.
+BR-03.02: Each task shall have a mandatory title and support these properties: description, priority, assignee name, creation date, due date, labels, and comments.
+BR-03.03: Priority shall be one of: Low, Medium, High, Critical.
+BR-03.04: Creation date shall be recorded automatically and displayed read-only.
+BR-03.05: Assignee shall be a free-text name, without a corresponding user account.
+BR-03.06: Task cards shall display title, priority, due date, labels, and a preview of the latest comment, when one exists; full comments shall be available in task details.
+
+4. COMMENTS
+BR-04.01: Users shall add, edit, and delete task comments.
+BR-04.02: The application shall record a creation timestamp for each comment.
+
+5. DRAG AND DROP, ORDERING, AND PERSISTENCE
+BR-05.01: Users shall rearrange tasks within a column and move tasks between columns using drag and drop.
+BR-05.02: During a drag, a visible overlay shall represent the task above the board.
+BR-05.03: A valid drop shall position the task at the chosen location, including in an empty destination column.
+BR-05.04: A successful drop shall update the displayed board and saved task state without losing or duplicating the task.
+BR-05.05: Task moves and reorders shall remain saved after reopening the application.
+BR-05.06: Cancelling a drag, dropping outside a valid target, or a failed save shall leave or restore the task's previous column and position.
+BR-05.07: If saving a drop fails, the application shall show meaningful feedback.
+BR-05.08: Users shall be able to refresh the board manually to retrieve saved changes.
+
+6. USER INTERFACE AND FEEDBACK
+BR-06.01: The application shall provide a professional, consistent project-management interface.
+BR-06.02: The board shall display visual priority indicators and per-column task counts.
+BR-06.03: The interface shall show clear loading, empty, and error states and meaningful operation-failure feedback.
+BR-06.04: Column headings, cards, controls, and status indicators shall have consistent styling, readable contrast, and accessible interaction states.
+BR-06.05: The board UI shall closely follow the visual design and interaction patterns of the "Kanban board with dynamic overlay" example at https://reui.io/components/kanban (example @reui/c-kanban-2). This is the required board design reference, not a general inspiration.
+BR-06.06: Match the reference's card presentation, column framing, spacing, typography, visual hierarchy, drag overlay and drag feedback, while adapting content and actions to these requirements.
+BR-06.07: Where the reference differs from these requirements, the four fixed columns, navigation-free layout, supported task properties, and Phase 1 scope shall take precedence. The reference must not introduce column reordering or additional features.
+
+7. PHASE 1 DELIVERY PRIORITY
+BR-07.01: The Phase 1 MVP shall deliver the functioning fixed-column board; task CRUD and core properties; drag-and-drop ordering; persistence; manual refresh; and the layout and feedback specified above. Comments are included in Phase 1.
+
+8. ADDITIONAL FEATURES AND DEFERRED DECISIONS
+BR-08.01: Attachments, checklists, subtasks, task history, task dependencies, and additional task properties such as estimated effort are excluded from the Phase 1 MVP; their release assignment and detailed behaviors remain to be defined.
+BR-08.02: Time tracking, including time entries, totaling recorded effort, and comparing actual with estimated effort, is excluded from the Phase 1 MVP; its future release assignment remains to be confirmed.
+BR-08.03: Production deployment target and operating model will be decided in a later phase.
+BR-08.04: Application security architecture, including authentication, authorization, and access management, will be planned in a later phase.
+
+9. OTHER ITEMS OUT OF SCOPE FOR PHASE 1
+- Multiple boards and configurable columns.
+- Notifications and email alerts.
+- Real-time collaboration or automatic synchronization.
+- Multi-user roles and permissions.
+- Production infrastructure or public exposure.
+
+NOTES
+- This document specifies application behavior, acceptance criteria, and release scope. Technology and integration details belong in technology-stack.yaml; the named ReUI example here defines the user-visible reference.
+- Unspecified features and behaviors shall not be silently assumed.
+- Features in Section 8 shall not be implemented in Phase 1 without an explicit scope change.
+- Requirement IDs follow BR-<CategoryID>.<ReqID>, with both components two digits; ReqID starts at 01 within each numbered category.

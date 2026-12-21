@@ -1,0 +1,20 @@
+schema: spec-driven
+skillsScope: project
+context: |
+  Project reference files: requirements/requirements.txt (business scope and acceptance criteria)
+  and requirements/technology-stack.yaml (technology choices). Read both before proposing changes.
+  Treat requirements.txt as the authority for visible behavior and release scope.
+  Treat technology-stack.yaml as the authority for implementation technologies.
+  Do not duplicate business requirements in technology-stack.yaml.
+  Keep specifications, proposed designs and tasks traceable to BR-xx.yy IDs.  
+rules:
+  proposal:
+    - Identify in-scope BR IDs and explicitly note deferred features.
+  specs:
+    - Use testable scenarios and cite corresponding BR IDs.
+  tasks:
+    - Divide work into small verifiable tasks; include relevant tests and BR IDs.
+operations:
+  apply:
+    guidance:
+      - Run relevant tests and report any not run.

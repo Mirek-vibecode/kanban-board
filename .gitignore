@@ -1,0 +1,14 @@
+**/node_modules/
+**/target/
+**/build/
+**/dist/
+**/.gradle/
+**/.env
+**/.env.*
+!**/.env.example
+*.log
+.DS_Store
+.idea/
+.vscode/
+*.mv.db
+*.trace.db

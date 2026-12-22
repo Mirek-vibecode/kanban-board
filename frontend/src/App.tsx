@@ -19,7 +19,25 @@ async function api(path:string, options?:RequestInit) {
   return response.json()
 }
 
+type Theme = 'light' | 'dark'
+const THEME_STORAGE_KEY = 'kanban-theme'
+
+function systemTheme(): Theme {
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
+
+function initialTheme(): Theme {
+  try {
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY)
+    if (saved === 'light' || saved === 'dark') return saved
+  } catch {
+    // Storage may be unavailable; fall back to the system preference.
+  }
+  return systemTheme()
+}
+
 function App() {
+  const [theme,setTheme]=useState<Theme>(initialTheme)
   const [tasks,setTasks]=useState<Task[]>([])
   const [loading,setLoading]=useState(true)
   const [error,setError]=useState('')
@@ -28,8 +46,19 @@ function App() {
   const [editing,setEditing]=useState<Task|null>(null)
   const [creating,setCreating]=useState(false)
 
+  useEffect(()=>{
+    document.documentElement.classList.toggle('dark',theme==='dark')
+  },[theme])
+
   const load=async()=>{setLoading(true);setError('');try{const board=await api('/board');setTasks(board.tasks)}catch(e){setError(e instanceof Error?e.message:'Could not load board')}finally{setLoading(false)}}
   useEffect(()=>{load()},[])
+
+  const selectTheme=(nextTheme:Theme)=>{
+    setTheme(nextTheme)
+    try { window.localStorage.setItem(THEME_STORAGE_KEY,nextTheme) } catch {
+      // Theme switching remains usable when storage is unavailable.
+    }
+  }
 
   const removeTask=async(task:Task)=>{
     if(!confirm(`Delete "${task.title}"?`))return
@@ -40,7 +69,13 @@ function App() {
     <main>
       <header className="topbar">
         <div><p className="eyebrow">Project board</p><h1>Kanban</h1></div>
-        <div className="actions"><button onClick={load}>Refresh</button><button className="primary" onClick={()=>setCreating(true)}>New task</button></div>
+        <div className="actions">
+          <div className="theme-control" role="group" aria-label="Theme">
+            <button type="button" aria-pressed={theme==='light'} onClick={()=>selectTheme('light')}>Light</button>
+            <button type="button" aria-pressed={theme==='dark'} onClick={()=>selectTheme('dark')}>Dark</button>
+          </div>
+          <button onClick={load}>Refresh</button><button className="primary" onClick={()=>setCreating(true)}>New task</button>
+        </div>
       </header>
       {notice && <div className="notice" role="alert">{notice}</div>}
       {loading ? <div className="state">Loading board…</div> : error ? <div className="state error">{error}<button onClick={load}>Retry</button></div> :

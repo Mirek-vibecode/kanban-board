@@ -38,3 +38,43 @@ main { min-height:100vh; background:#f5f7fb; }
 .reui-task-card { width:100%; background:#fff; border:1px solid #dde2ea; border-radius:9px; box-shadow:0 1px 3px rgba(25,35,55,.08); }
 .reui-card-content { padding:0 !important; }
 .reui-card-button { display:block; width:100%; text-align:left; border:0; background:transparent; padding:12px; color:var(--ink); }
+
+.theme-control { display:flex; gap:2px; padding:3px; border:1px solid var(--line); border-radius:9px; background:var(--panel); }
+.actions .theme-control button { padding:6px 9px; border:0; background:transparent; color:var(--ink); }
+.actions .theme-control button[aria-pressed="true"] { background:#fff; color:#5b5bd6; box-shadow:0 1px 3px rgba(25,35,55,.16); }
+
+.dark {
+  --ink:#edf0f7;
+  --muted:#aab3c4;
+  --line:#3b4352;
+  --panel:#252b37;
+  color-scheme:dark;
+}
+.dark main { background:#151922; }
+.dark .topbar { background:#1d222d; border-color:var(--line); }
+.dark .eyebrow { color:var(--muted); }
+.dark .actions button { background:#252b37; border-color:var(--line); color:var(--ink); }
+.dark .actions .primary { background:#7777df; border-color:#7777df; color:#fff; }
+.dark .actions .theme-control { background:#171b24; }
+.dark .actions .theme-control button { background:transparent; color:var(--ink); }
+.dark .actions .theme-control button[aria-pressed="true"] { background:#353b49; color:#c9c9ff; }
+.dark .notice { background:#442628; border-color:#7d3d43; color:#ffdadd; }
+.dark .state { background:#1d222d; border-color:var(--line); color:var(--ink); }
+.dark .board-column,.dark .reui-column-card { background:var(--panel); border-color:var(--line); }
+.dark .reui-column-card { color:#f3f5fa; }
+.dark .reui-column-header h2,
+.dark .reui-column-header { color:#f3f5fa; }
+.dark .board-column.is-over { background:#343650; }
+.dark .count,.dark .task-card,.dark .reui-task-card,.dark .drag-overlay,
+.dark .modal,.dark .detail { background:#202631; border-color:var(--line); color:var(--ink); }
+.dark .task-card:hover { border-color:#626d82; }
+.dark .card-main,.dark .reui-card-button { color:var(--ink); }
+.dark .due,.dark .assignee,.dark .comment-preview { color:var(--muted); }
+.dark .labels span { background:#343b49; color:var(--ink); }
+.dark .column-empty { color:var(--muted); border-color:#596174; }
+.dark .modal input,.dark .modal textarea,.dark .modal select,.dark .comment-add textarea { background:#171b24; border-color:var(--line); color:var(--ink); }
+.dark .detail dl div { background:#171b24; }
+.dark .detail dt,.dark .comments small { color:var(--muted); }
+.dark .comments>div { border-color:var(--line); }
+.dark .modal-actions button { background:#252b37; border-color:var(--line); color:var(--ink); }
+.dark .modal-actions .primary { background:#7777df; color:#fff; }
